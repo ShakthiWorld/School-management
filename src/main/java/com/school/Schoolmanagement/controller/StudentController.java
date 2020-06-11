@@ -1,24 +1,37 @@
 package com.school.Schoolmanagement.controller;
 
+import com.school.Schoolmanagement.pojo.StudentPojo;
+import com.school.Schoolmanagement.pojo.StudentResponse;
 import com.school.Schoolmanagement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/student/getStudent")
+@RequestMapping("/student")
 public class StudentController {
 
     @Autowired
     public StudentService studentService;
 
-    @RequestMapping(value = "/1",method = RequestMethod.GET)
-    public String getStudentDetails() {
-         return "hello";
+    @RequestMapping(value = "/getStudent/{id}",method = RequestMethod.GET)
+    public ResponseEntity<StudentResponse> getStudentDetails(@PathVariable("id") String stud_Id) {
+        StudentResponse studentResponse = studentService.getStudentById(stud_Id);
+        ResponseEntity<StudentResponse> response = new ResponseEntity<>(studentResponse, HttpStatus.OK);
+        return response;
     }
 
-    public void registerStudent() {
-        studentService.registerStudent();
+    @RequestMapping(value = "/registerStudent")
+    public String registerStudent() {
+        return studentService.registerStudent();
+    }
+
+    @RequestMapping(value = "/updateStudent/{id}",method=RequestMethod.PUT)
+    public ResponseEntity<StudentResponse> updateStudent(@RequestBody StudentPojo studentPojo,
+                                                         @PathVariable("id") String id) throws Exception {
+        StudentResponse studentResponse = studentService.updateExistingStudent(studentPojo,id);
+        return new ResponseEntity<>(studentResponse,HttpStatus.CREATED);
+
     }
 }

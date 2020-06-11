@@ -1,9 +1,7 @@
-package com.school.Schoolmanagement.model.pojo;
+package com.school.Schoolmanagement.data.model;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
+import java.util.Date;
 
 @Entity
 @Table(name = "STUDENT")
@@ -19,7 +17,8 @@ public class StudentEntity {
     @Column(name="BLOOD_GRP")
     private String bloodGroup;
     @Column(name="DOB")
-    private String dob;
+    @Temporal(TemporalType.DATE)
+    private Date dob;
     @Column(name="FATHER_NAME")
     private String fatherName;
     @Column(name="MOTHER_NAME")
@@ -28,6 +27,16 @@ public class StudentEntity {
     private String classInfo;
     @Column(name="CONTACT_NO")
     private String contactNo;
+    @Column(name="EMAIL_ID")
+    private String emailId;
+    @Column(name = "DOJ")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date doJ;
+    @Column(name = "STATUS")
+    private String status;
+    @Column(name = "DOTC")
+    @Temporal(TemporalType.DATE)
+    private Date doTc;
 
     public String getId() { return id; }
 
@@ -45,9 +54,9 @@ public class StudentEntity {
 
     public void setBloodGroup(String bloodGroup) { this.bloodGroup = bloodGroup; }
 
-    public String getDob() { return dob; }
+    public Date getDob() { return dob; }
 
-    public void setDob(String dob) { this.dob = dob; }
+    public void setDob(Date dob) { this.dob = dob; }
 
     public String getFatherName() { return fatherName; }
 
@@ -64,4 +73,25 @@ public class StudentEntity {
     public String getContactNo() { return contactNo; }
 
     public void setContactNo(String contactNo) { this.contactNo = contactNo; }
+
+    public String getEmailId() { return emailId; }
+
+    public void setEmailId(String emailId) { this.emailId = emailId; }
+
+    public Date getDoJ() { return doJ; }
+
+    public void setDoJ(Date doJ) { this.doJ = doJ; }
+
+    public String getStatus() { return status; }
+
+    public void setStatus(String status) { this.status = status; }
+
+    public Date getDoTc() { return doTc; }
+
+    public void setDoTc(Date doTc) { this.doTc = doTc; }
+
+    @Override
+    public String toString() {
+        return "name = " + this.getName()+", id = " +this.getId();
+    }
 }
