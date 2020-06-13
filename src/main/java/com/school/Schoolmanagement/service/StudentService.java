@@ -16,6 +16,7 @@ public class StudentService {
     private StudentRepository studentRepository;
 
     //working fine
+    // TODO: Add unit tests as and when we write a particular testable unit
     public StudentResponse getStudentById(String studId) {
         Optional<StudentEntity> studentEntity = studentRepository.findById(studId);
         StudentResponse response = null;
@@ -28,6 +29,7 @@ public class StudentService {
         StudentEntity studentEntity1=studentEntity.get();
         StudentPojo studentPojo = new StudentPojo();
 
+        // TODO: Can this not be automated?
         studentPojo.setStudId(studentEntity1.getId());
         studentPojo.setName(studentEntity1.getName());
         studentPojo.setBloodGrp(studentEntity1.getBloodGroup());
@@ -42,6 +44,7 @@ public class StudentService {
 
         List<StudentPojo> studentPojoList = new ArrayList<>();
         studentPojoList.add(studentPojo);
+        // TODO: Do we need array conversion?
         StudentResponse response = new StudentResponse(studentPojoList.toArray(new StudentPojo[studentPojoList.size()]));
         return response;
     }
@@ -71,6 +74,7 @@ public class StudentService {
         StudentEntity studentEntity1 = studentEntity.get();
         if(studentEntity1 == null)
             throw new Exception("No student found for existing Id");
+        // TODO: What will happen on this Exception?
 
         studentRepository.delete(studentEntity1);
 

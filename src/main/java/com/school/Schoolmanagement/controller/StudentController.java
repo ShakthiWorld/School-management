@@ -9,25 +9,25 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/student")
+@RequestMapping("/students")
 public class StudentController {
 
     @Autowired
     public StudentService studentService;
 
-    @RequestMapping(value = "/getStudent/{id}",method = RequestMethod.GET)
+    @GetMapping("/{id}")
     public ResponseEntity<StudentResponse> getStudentDetails(@PathVariable("id") String stud_Id) {
         StudentResponse studentResponse = studentService.getStudentById(stud_Id);
         ResponseEntity<StudentResponse> response = new ResponseEntity<>(studentResponse, HttpStatus.OK);
         return response;
     }
 
-    @RequestMapping(value = "/registerStudent")
+    @PostMapping
     public String registerStudent() {
         return studentService.registerStudent();
     }
 
-    @RequestMapping(value = "/updateStudent/{id}",method=RequestMethod.PUT)
+    @PutMapping("/${id}")
     public ResponseEntity<StudentResponse> updateStudent(@RequestBody StudentPojo studentPojo,
                                                          @PathVariable("id") String id) throws Exception {
         StudentResponse studentResponse = studentService.updateExistingStudent(studentPojo,id);
