@@ -4,9 +4,12 @@ import com.school.Schoolmanagement.data.model.StudentEntity;
 import com.school.Schoolmanagement.data.repository.StudentRepository;
 import com.school.Schoolmanagement.pojo.StudentPojo;
 import com.school.Schoolmanagement.pojo.StudentResponse;
+import org.modelmapper.Conditions;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
 import java.util.*;
 
 @Service
@@ -15,7 +18,8 @@ public class StudentService {
     @Autowired
     private StudentRepository studentRepository;
 
-    //working fine
+    ModelMapper modelMapper = new ModelMapper();
+
     public StudentResponse getStudentById(String studId) {
         Optional<StudentEntity> studentEntity = studentRepository.findById(studId);
         StudentResponse response = null;
@@ -26,62 +30,37 @@ public class StudentService {
 
     private StudentResponse convertEntityToResponse(Optional<StudentEntity> studentEntity) {
         StudentEntity studentEntity1=studentEntity.get();
-        StudentPojo studentPojo = new StudentPojo();
-
-        studentPojo.setStudId(studentEntity1.getId());
-        studentPojo.setName(studentEntity1.getName());
-        studentPojo.setBloodGrp(studentEntity1.getBloodGroup());
-        studentPojo.setGender(studentEntity1.getGender());
-        studentPojo.setFatherName(studentEntity1.getFatherName());
-        studentPojo.setMotherName(studentEntity1.getMotherName());
-        studentPojo.setClassName(studentEntity1.getClassInfo());
-//        studentPojo.setDoB(studentEntity1.getDob());
-        studentPojo.setContactNo(studentEntity1.getContactNo());
-        studentPojo.setEmailId(studentEntity1.getEmailId());
-        studentPojo.setStatus(studentEntity1.getStatus());
+        StudentPojo studentPojo = modelMapper.map(studentEntity1,StudentPojo.class);
 
         List<StudentPojo> studentPojoList = new ArrayList<>();
         studentPojoList.add(studentPojo);
-        StudentResponse response = new StudentResponse(studentPojoList.toArray(new StudentPojo[studentPojoList.size()]));
+        StudentResponse response = new StudentResponse(studentPojoList);
         return response;
     }
 
-    //need to pass requestBody as pojo and register... need to automatically generate Ids for students either in DB or in application.
-    public String registerStudent() {
+   //need to automatically generate Ids for students either in DB or in application.
+    public String registerStudent(StudentPojo studentPojo) {
         StudentEntity studentEntity = new StudentEntity();
-        studentEntity.setId("123");
-        studentEntity.setName("abc");
-        studentEntity.setGender("MALE");
-        studentEntity.setBloodGroup("O+ve");
-//        studentEntity.setDob(Date.from(Instant.parse("1998-08-23")));
-        studentEntity.setFatherName("jdhfajh");
-        studentEntity.setMotherName("djfhaj");
-        studentEntity.setClassInfo("9-B");
-        studentEntity.setContactNo("7897517438");
-        studentEntity.setEmailId("askdjk@gmail.com");
-        studentEntity.setStatus("ACTIVE");
+        modelMapper.getConfiguration().setPropertyCondition(Conditions.isNotNull());
+        studentEntity = modelMapper.map(studentPojo,StudentEntity.class);
 
         studentRepository.save(studentEntity);
-        return studentEntity.getId();
+        return studentEntity.getStudId();
     }
 
-    //currently method not working - need to check on this...
-    public StudentResponse updateExistingStudent(StudentPojo studentPojo,String studId) throws Exception{
+    //currently method not working - null value problem during update of entity
+    @Transactional
+    public void updateExistingStudent(StudentPojo studentPojo,String studId) throws Exception{
         Optional<StudentEntity> studentEntity = studentRepository.findById(studId);
         StudentEntity studentEntity1 = studentEntity.get();
         if(studentEntity1 == null)
             throw new Exception("No student found for existing Id");
 
-        studentRepository.delete(studentEntity1);
+        modelMapper.getConfiguration().setPropertyCondition(Conditions.isNotNull());
+        studentEntity1 = modelMapper.map(studentPojo,StudentEntity.class);
+        studentEntity1.setStudId(studId);
 
-        if(studentPojo.getName()!=null)
-            studentEntity1.setName(studentPojo.getName());
-        if(studentPojo.getGender()!=null)
-            studentEntity1.setGender(studentPojo.getGender());
         studentRepository.save(studentEntity1);
-
-        List<StudentPojo> studentPojoList = new ArrayList<>();
-        studentPojoList.add(studentPojo);
-        return new StudentResponse(studentPojoList.toArray(new StudentPojo[studentPojoList.size()]));
+        return;
     }
 }
