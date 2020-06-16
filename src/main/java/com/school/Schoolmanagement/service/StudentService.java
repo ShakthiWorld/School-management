@@ -2,10 +2,12 @@ package com.school.Schoolmanagement.service;
 
 import com.school.Schoolmanagement.data.model.StudentEntity;
 import com.school.Schoolmanagement.data.repository.StudentRepository;
+import com.school.Schoolmanagement.exception.StudentNotFoundException;
 import com.school.Schoolmanagement.pojo.StudentPojo;
 import com.school.Schoolmanagement.pojo.StudentResponse;
 import org.modelmapper.Conditions;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.config.Configuration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +27,8 @@ public class StudentService {
         StudentResponse response = null;
         if(studentEntity.isPresent())
              response = this.convertEntityToResponse(studentEntity);
+        else
+            throw new StudentNotFoundException();
         return response;
     }
 
@@ -38,7 +42,7 @@ public class StudentService {
         return response;
     }
 
-   //need to automatically generate Ids for students either in DB or in application.
+   //need to automatically generate Ids for students either in DB or in application. - decide on that
     public String registerStudent(StudentPojo studentPojo) {
         StudentEntity studentEntity = new StudentEntity();
         modelMapper.getConfiguration().setPropertyCondition(Conditions.isNotNull());
@@ -48,17 +52,16 @@ public class StudentService {
         return studentEntity.getStudId();
     }
 
-    //currently method not working - null value problem during update of entity
-    @Transactional
+    //working fine
     public void updateExistingStudent(StudentPojo studentPojo,String studId) throws Exception{
         Optional<StudentEntity> studentEntity = studentRepository.findById(studId);
         StudentEntity studentEntity1 = studentEntity.get();
         if(studentEntity1 == null)
-            throw new Exception("No student found for existing Id");
+            throw new StudentNotFoundException();
 
-        modelMapper.getConfiguration().setPropertyCondition(Conditions.isNotNull());
-        studentEntity1 = modelMapper.map(studentPojo,StudentEntity.class);
-        studentEntity1.setStudId(studId);
+        modelMapper.getConfiguration().setFieldMatchingEnabled(true).
+                setFieldAccessLevel(Configuration.AccessLevel.PRIVATE).setSkipNullEnabled(true);
+        modelMapper.map(studentPojo,studentEntity1);
 
         studentRepository.save(studentEntity1);
         return;
