@@ -10,7 +10,6 @@ public class StudentEntity {
 
     @Column(name = "STUD_ID")
     @Id
-    @GeneratedValue
     private String studId;
     @Column(name = "NAME")
     @NotNull

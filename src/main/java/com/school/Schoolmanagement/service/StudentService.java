@@ -2,7 +2,9 @@ package com.school.Schoolmanagement.service;
 
 import com.school.Schoolmanagement.data.model.StudentEntity;
 import com.school.Schoolmanagement.data.repository.StudentRepository;
+import com.school.Schoolmanagement.enums.LoginType;
 import com.school.Schoolmanagement.exception.StudentNotFoundException;
+import com.school.Schoolmanagement.pojo.LoginRequest;
 import com.school.Schoolmanagement.pojo.StudentPojo;
 import com.school.Schoolmanagement.pojo.StudentResponse;
 import org.modelmapper.Conditions;
@@ -19,6 +21,8 @@ public class StudentService {
 
     @Autowired
     private StudentRepository studentRepository;
+    @Autowired
+    private CredsService credsService;
 
     ModelMapper modelMapper = new ModelMapper();
 
@@ -43,13 +47,16 @@ public class StudentService {
     }
 
    //need to automatically generate Ids for students either in DB or in application. - decide on that
-    public String registerStudent(StudentPojo studentPojo) {
+    public LoginRequest registerStudent(StudentPojo studentPojo) {
         StudentEntity studentEntity = new StudentEntity();
         modelMapper.getConfiguration().setPropertyCondition(Conditions.isNotNull());
         studentEntity = modelMapper.map(studentPojo,StudentEntity.class);
 
         studentRepository.save(studentEntity);
-        return studentEntity.getStudId();
+
+        LoginRequest loginRequest = credsService.enterCreds(LoginType.STUDENT,studentEntity.getStudId());
+
+        return loginRequest;
     }
 
     //working fine

@@ -1,5 +1,6 @@
 package com.school.Schoolmanagement.controller;
 
+import com.school.Schoolmanagement.pojo.LoginRequest;
 import com.school.Schoolmanagement.pojo.StudentPojo;
 import com.school.Schoolmanagement.pojo.StudentResponse;
 import com.school.Schoolmanagement.service.StudentService;
@@ -23,9 +24,9 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<String> registerStudent(@RequestBody StudentPojo studentPojo) {
-         String responseString = studentService.registerStudent(studentPojo);
-         return new ResponseEntity<>(responseString,HttpStatus.CREATED);
+    public ResponseEntity<LoginRequest> registerStudent(@RequestBody StudentPojo studentPojo) {
+         LoginRequest loginRequest = studentService.registerStudent(studentPojo);
+         return new ResponseEntity<>(loginRequest,HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")

@@ -8,9 +8,9 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface StudentCredsRepository extends JpaRepository<StudentCredsRepository,String> {
+public interface StudentCredsRepository extends JpaRepository<StudentCredsEntity,String> {
 
-    @Query("? from STUDENT_CREDS WHERE STUD_ID = ?1 AND USERNAME = ?2 AND PASSWORD = ?3")
+    @Query("SELECT s from StudentCredsEntity s WHERE s.studId = ?1 AND s.username = ?2 AND s.password = ?3")
     public List<StudentCredsEntity> findByStudIdUsernamePassword(String studId, String username,
                                                                  String password);
 }
