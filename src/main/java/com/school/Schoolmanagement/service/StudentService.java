@@ -38,6 +38,7 @@ public class StudentService {
 
     private StudentResponse convertEntityToResponse(Optional<StudentEntity> studentEntity) {
         StudentEntity studentEntity1=studentEntity.get();
+
         StudentPojo studentPojo = modelMapper.map(studentEntity1,StudentPojo.class);
 
         List<StudentPojo> studentPojoList = new ArrayList<>();
@@ -65,7 +66,6 @@ public class StudentService {
         StudentEntity studentEntity1 = studentEntity.get();
         if(studentEntity1 == null)
             throw new StudentNotFoundException();
-
         modelMapper.getConfiguration().setFieldMatchingEnabled(true).
                 setFieldAccessLevel(Configuration.AccessLevel.PRIVATE).setSkipNullEnabled(true);
         modelMapper.map(studentPojo,studentEntity1);
