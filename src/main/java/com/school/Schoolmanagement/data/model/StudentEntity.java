@@ -8,18 +8,27 @@ import java.util.Date;
 @Table(name = "STUDENT")
 public class StudentEntity {
 
-    @Column(name = "STUD_ID")
+    @Column(name = "STUD_SID")
     @Id
     private String studId;
-    @Column(name = "NAME")
+    @Column(name = "STUD_NAME")
     @NotNull
     private String name;
+    @Column(name = "STUD_USERNAME")
+    @NotNull
+    private String studUsername;
     @Column(name="GENDER")
     @NotNull
     private String gender;
     @Column(name="BLOOD_GRP")
     @NotNull
     private String bloodGrp;
+    @Column(name="CONTACT_NO")
+    @NotNull
+    private String contactNo;
+    @Column(name="EMAIL_ID")
+    @NotNull
+    private String emailId;
     @Column(name="DOB")
     @Temporal(TemporalType.DATE)
     private Date doB;
@@ -27,24 +36,10 @@ public class StudentEntity {
     private String fatherName;
     @Column(name="MOTHER_NAME")
     private String motherName;
-    @Column(name="CLASS")
-    @NotNull
-    private String className;
-    @Column(name="CONTACT_NO")
-    @NotNull
-    private String contactNo;
-    @Column(name="EMAIL_ID")
-    @NotNull
-    private String emailId;
-    @Column(name = "DOJ")
-    @Temporal(TemporalType.DATE)
-    private Date doJ;
-    @Column(name = "STATUS")
-    @NotNull
-    private String status;
-    @Column(name = "DOTC")
-    @Temporal(TemporalType.DATE)
-    private Date doTc;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CLASS_SID")
+    private ClassEntity classId;
 
 
 
@@ -72,18 +67,6 @@ public class StudentEntity {
 
     public void setEmailId(String emailId) { this.emailId = emailId; }
 
-    public Date getDoJ() { return doJ; }
-
-    public void setDoJ(Date doJ) { this.doJ = doJ; }
-
-    public String getStatus() { return status; }
-
-    public void setStatus(String status) { this.status = status; }
-
-    public Date getDoTc() { return doTc; }
-
-    public void setDoTc(Date doTc) { this.doTc = doTc; }
-
     public String getStudId() { return studId; }
 
     public void setStudId(String studId) { this.studId = studId; }
@@ -95,10 +78,6 @@ public class StudentEntity {
     public Date getDoB() { return doB; }
 
     public void setDoB(Date doB) { this.doB = doB; }
-
-    public String getClassName() { return className; }
-
-    public void setClassName(String className) { this.className = className; }
 
     @Override
     public String toString() {

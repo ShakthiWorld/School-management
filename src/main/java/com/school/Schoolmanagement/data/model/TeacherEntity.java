@@ -9,35 +9,28 @@ public class TeacherEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "TEACH_ID")
+    @Column(name = "TEACH_SID")
     private Long teachId;
-    @Column(name = "NAME")
+    @Column(name = "TEACH_NAME")
     private String name;
+    @Column(name = "TEACH_USERNAME")
+    private String teachUsername;
     @Column(name = "GENDER")
     private String gender;
     @Column(name = "BLOOD_GRP")
     private String bloodGrp;
-    @Column(name = "FATHER_NAME")
-    private String fatherName;
-    @Column(name = "MOTHER_NAME")
-    private String motherName;
-    @Column(name = "QUALIFICATION")
-    private String qualification;
-    @Column(name = "EXPERIENCE")
-    private String experience;
     @Column(name = "CONTACT_NO")
     private String contactNo;
     @Column(name = "EMAIL_ID")
     private String emailId;
+    @Column(name = "QUALIFICATION")
+    private String qualification;
+    @Column(name = "EXPERIENCE")
+    private String experience;
     @Column(name = "DOB")
     private Date doB;
     @Column(name = "DOJ")
     private Date doJ;
-    @Column(name = "STATUS")
-    private String status;
-
-    @OneToOne(fetch = FetchType.LAZY,mappedBy = "classTeachId")
-    private ClassEntity classIdAsClassTeacher;
 
     public Long getTeachId() { return teachId; }
 
@@ -54,14 +47,6 @@ public class TeacherEntity {
     public String getBloodGrp() { return bloodGrp; }
 
     public void setBloodGrp(String bloodGrp) { this.bloodGrp = bloodGrp; }
-
-    public String getFatherName() { return fatherName; }
-
-    public void setFatherName(String fatherName) { this.fatherName = fatherName; }
-
-    public String getMotherName() { return motherName; }
-
-    public void setMotherName(String motherName) { this.motherName = motherName; }
 
     public String getQualification() { return qualification; }
 
@@ -87,11 +72,7 @@ public class TeacherEntity {
 
     public void setDoJ(Date doJ) { this.doJ = doJ; }
 
-    public String getStatus() { return status; }
+    public String getTeachUsername() { return teachUsername; }
 
-    public void setStatus(String status) { this.status = status; }
-
-    public ClassEntity getClassIdAsClassTeacher() { return classIdAsClassTeacher; }
-
-    public void setClassIdAsClassTeacher(ClassEntity classIdAsClassTeacher) { this.classIdAsClassTeacher = classIdAsClassTeacher; }
+    public void setTeachUsername(String teachUsername) { this.teachUsername = teachUsername; }
 }

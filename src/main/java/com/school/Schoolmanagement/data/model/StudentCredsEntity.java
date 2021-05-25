@@ -2,17 +2,13 @@ package com.school.Schoolmanagement.data.model;
 
 import lombok.Data;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Entity
-@Table(name = "STUDENT_CREDS")
+@Table(name = "STUD_CREDS")
 public class StudentCredsEntity {
 
-    public StudentCredsEntity(String studId,String username,String password) {
-        this.studId = studId;
+    public StudentCredsEntity(String username,String password) {
         this.username = username;
         this.password = password;
     }
@@ -21,11 +17,12 @@ public class StudentCredsEntity {
     }
 
     @Id
-    @Column(name = "STUD_ID")
-    private String studId;
-    @Column(name = "USERNAME")
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "STUD_CREDS_SID")
+    private int studId;
+    @Column(name = "STUD_USERNAME")
     private String username;
-    @Column(name = "PASSWORD")
+    @Column(name = "STUD_PWD")
     private String password;
 
 }

@@ -1,19 +1,17 @@
 package com.school.Schoolmanagement.data.model;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Entity
-@Table(name = "TEACHER_CREDS")
+@Table(name = "TEACH_CREDS")
 public class TeacherCredsEntity {
 
     @Id
-    @Column(name = "TEACH_ID")
-    private String teachId;
-    @Column(name = "USERNAME")
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "TEACH_CREDS_SID")
+    private int teachCredsId;
+    @Column(name = "TEACH_USERNAME")
     private String username;
-    @Column(name = "PASSWORD")
+    @Column(name = "TEACH_PWD")
     private String password;
 }

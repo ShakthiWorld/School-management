@@ -10,33 +10,24 @@ public class ClassEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "CLASS_ID")
+    @Column(name = "CLASS_SID")
     private Long classId;
 
-    @Column(name = "CLASS_NAME")
+    @Column(name = "CLASS_NO")
     @NotNull
-    private String className;
+    private int classNo;
+
+    @Column(name = "CLASS_SEC")
+    @NotNull
+    private String classSec;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "TEACH_ID")
+    @JoinColumn(name = "CLASS_TEACH_SID")
     private TeacherEntity classTeachId;
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "CLASS_SUBJ",joinColumns = {@JoinColumn(referencedColumnName = "CLASS_ID")},
-    inverseJoinColumns = {@JoinColumn(referencedColumnName = "SUBJ_ID")})
-    private Set<SubjectEntity> subjects;
 
     public Long getClassId() { return classId; }
 
     public void setClassId(Long classId) { this.classId = classId; }
-
-    public String getClassName() { return className; }
-
-    public void setClassName(String className) { this.className = className; }
-
-    public Set<SubjectEntity> getSubjects() { return subjects; }
-
-    public void setSubjects(Set<SubjectEntity> subjects) { this.subjects = subjects; }
 
     public TeacherEntity getClassTeachId() { return classTeachId; }
 

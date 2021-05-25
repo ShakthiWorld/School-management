@@ -10,15 +10,12 @@ public class SubjectEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "SUBJ_ID")
+    @Column(name = "SUBJ_SID")
     private Long subjectId;
 
     @Column(name = "SUBJ_NAME")
     @NotNull
     private String subjectName;
-
-    @ManyToMany(fetch = FetchType.LAZY,mappedBy = "subjects")
-    private Set<ClassEntity> classes;
 
     public Long getSubjectId() { return subjectId; }
 
@@ -28,7 +25,4 @@ public class SubjectEntity {
 
     public void setSubjectName(String subjectName) { this.subjectName = subjectName; }
 
-    public Set<ClassEntity> getClasses() { return classes; }
-
-    public void setClasses(Set<ClassEntity> classes) { this.classes = classes; }
 }

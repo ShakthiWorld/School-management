@@ -32,7 +32,7 @@ public class CredsService {
 
     public LoginRequest enterCreds(LoginType loginType, String id) {
         if(loginType == LoginType.STUDENT) {
-            StudentCredsEntity studentCredsEntity = new StudentCredsEntity(id,id,"password");
+            StudentCredsEntity studentCredsEntity = new StudentCredsEntity(id,"password");
             studentCredsRepository.save(studentCredsEntity);
         }
         return new LoginRequest(id,id,"password");
