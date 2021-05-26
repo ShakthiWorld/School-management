@@ -2,6 +2,7 @@ package com.school.Schoolmanagement.data.model;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -16,6 +17,9 @@ public class SubjectEntity {
     @Column(name = "SUBJ_NAME")
     @NotNull
     private String subjectName;
+
+    @ManyToMany(mappedBy = "subjects")
+    private Set<StudentEntity> students = new HashSet<>();
 
     public Long getSubjectId() { return subjectId; }
 

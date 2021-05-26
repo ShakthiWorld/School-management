@@ -9,7 +9,7 @@ public class TeacherCredsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "TEACH_CREDS_SID")
-    private int teachCredsId;
+    private Long teachCredsId;
     @Column(name = "TEACH_USERNAME")
     private String username;
     @Column(name = "TEACH_PWD")

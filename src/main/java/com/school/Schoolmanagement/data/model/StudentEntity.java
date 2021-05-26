@@ -1,16 +1,23 @@
 package com.school.Schoolmanagement.data.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
+@Getter
+@Setter
 @Table(name = "STUDENT")
 public class StudentEntity {
 
     @Column(name = "STUD_SID")
     @Id
-    private String studId;
+    private Long studId;
     @Column(name = "STUD_NAME")
     @NotNull
     private String name;
@@ -41,43 +48,10 @@ public class StudentEntity {
     @JoinColumn(name = "CLASS_SID")
     private ClassEntity classId;
 
-
-
-    public String getName() { return name; }
-
-    public void setName(String name) { this.name = name; }
-
-    public String getGender() { return gender; }
-
-    public void setGender(String gender) { this.gender = gender; }
-
-    public String getFatherName() { return fatherName; }
-
-    public void setFatherName(String fatherName) { this.fatherName = fatherName; }
-
-    public String getMotherName() { return motherName; }
-
-    public void setMotherName(String motherName) { this.motherName = motherName; }
-
-    public String getContactNo() { return contactNo; }
-
-    public void setContactNo(String contactNo) { this.contactNo = contactNo; }
-
-    public String getEmailId() { return emailId; }
-
-    public void setEmailId(String emailId) { this.emailId = emailId; }
-
-    public String getStudId() { return studId; }
-
-    public void setStudId(String studId) { this.studId = studId; }
-
-    public String getBloodGrp() { return bloodGrp; }
-
-    public void setBloodGrp(String bloodGrp) { this.bloodGrp = bloodGrp; }
-
-    public Date getDoB() { return doB; }
-
-    public void setDoB(Date doB) { this.doB = doB; }
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(name = "STUD_SUBJ",joinColumns = {@JoinColumn (name="STUD_SID")},
+    inverseJoinColumns = {@JoinColumn(name = "SUBJ_SID")})
+    private Set<SubjectEntity> subjects = new HashSet<>();
 
     @Override
     public String toString() {

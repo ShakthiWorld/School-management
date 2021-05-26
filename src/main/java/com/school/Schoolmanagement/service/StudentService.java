@@ -26,7 +26,7 @@ public class StudentService {
 
     ModelMapper modelMapper = new ModelMapper();
 
-    public StudentResponse getStudentById(String studId) {
+    public StudentResponse getStudentById(Long studId) {
         Optional<StudentEntity> studentEntity = studentRepository.findById(studId);
         StudentResponse response = null;
         if(studentEntity.isPresent())
@@ -61,7 +61,7 @@ public class StudentService {
     }
 
     //working fine
-    public void updateExistingStudent(StudentPojo studentPojo,String studId) throws Exception{
+    public void updateExistingStudent(StudentPojo studentPojo,Long studId) throws Exception{
         Optional<StudentEntity> studentEntity = studentRepository.findById(studId);
         StudentEntity studentEntity1 = studentEntity.get();
         if(studentEntity1 == null)

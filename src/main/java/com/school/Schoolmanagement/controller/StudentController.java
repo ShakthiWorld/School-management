@@ -17,7 +17,7 @@ public class StudentController {
     public StudentService studentService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<StudentResponse> getStudentDetails(@PathVariable("id") String stud_Id) {
+    public ResponseEntity<StudentResponse> getStudentDetails(@PathVariable("id") Long stud_Id) {
         StudentResponse studentResponse = studentService.getStudentById(stud_Id);
         ResponseEntity<StudentResponse> response = new ResponseEntity<>(studentResponse, HttpStatus.OK);
         return response;
@@ -31,7 +31,7 @@ public class StudentController {
 
     @PutMapping("/{id}")
     public ResponseEntity<?> updateStudent(@RequestBody StudentPojo studentPojo,
-                                                         @PathVariable("id") String id) throws Exception {
+                                                         @PathVariable("id") Long id) throws Exception {
         studentService.updateExistingStudent(studentPojo,id);
         return new ResponseEntity<>(HttpStatus.OK);
 

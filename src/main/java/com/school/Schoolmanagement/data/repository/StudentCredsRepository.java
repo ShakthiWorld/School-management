@@ -10,7 +10,7 @@ import java.util.List;
 @Repository
 public interface StudentCredsRepository extends JpaRepository<StudentCredsEntity,String> {
 
-    @Query("SELECT s from StudentCredsEntity s WHERE s.studId = ?1 AND s.username = ?2 AND s.password = ?3")
-    public List<StudentCredsEntity> findByStudIdUsernamePassword(String studId, String username,
+    @Query("SELECT s from StudentCredsEntity s WHERE s.username = ?1 AND s.password = ?2")
+    public List<StudentCredsEntity> findByStudIdUsernamePassword(String username,
                                                                  String password);
 }

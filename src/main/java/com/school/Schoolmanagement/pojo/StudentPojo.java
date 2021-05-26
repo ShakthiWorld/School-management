@@ -4,7 +4,7 @@ import java.util.Date;
 
 public class StudentPojo {
 
-    private String studId;
+    private Long studId;
     private String name;
     private String gender;
     private String bloodGrp;
@@ -18,9 +18,9 @@ public class StudentPojo {
     private String status;
     private Date doTc;
 
-    public String getStudId() { return studId; }
+    public Long getStudId() { return studId; }
 
-    public void setStudId(String studId) { this.studId = studId; }
+    public void setStudId(Long studId) { this.studId = studId; }
 
     public String getName() {
         return name;

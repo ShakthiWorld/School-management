@@ -2,6 +2,8 @@ package com.school.Schoolmanagement.data.model;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 @Entity
@@ -24,6 +26,11 @@ public class ClassEntity {
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CLASS_TEACH_SID")
     private TeacherEntity classTeachId;
+
+    @OneToMany
+    @JoinTable(name = "CLASS_SUBJ_TEACH")
+    @MapKeyJoinColumn(name = "SUBJ_SID")
+    private Map<SubjectEntity,TeacherEntity> subjTeachMap = new HashMap<>();
 
     public Long getClassId() { return classId; }
 

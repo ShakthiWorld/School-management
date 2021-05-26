@@ -9,19 +9,17 @@ import lombok.Setter;
 @Data
 @Getter
 @Setter
-@JsonIgnoreProperties(value = "true")
 public class LoginRequest {
 
-    public LoginRequest(String id,String username,String password) {
-        this.id = id;
+    public LoginRequest(String username,String password) {
         this.username = username;
         this.password = password;
     }
     public LoginRequest() {
 
     }
+
     private LoginType loginType;
-    private String id;
     private String username;
     private String password;
 

@@ -19,7 +19,7 @@ public class StudentCredsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "STUD_CREDS_SID")
-    private int studId;
+    private Long studCredsId;
     @Column(name = "STUD_USERNAME")
     private String username;
     @Column(name = "STUD_PWD")
